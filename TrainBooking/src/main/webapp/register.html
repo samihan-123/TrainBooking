@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Train Ticket Booking Form</title>
+<style>
+    body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(to right, #74b9ff, #a29bfe);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    .booking-form {
+        background: #fff;
+        padding: 30px 40px;
+        border-radius: 15px;
+        box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.1);
+        max-width: 750px;
+        width: 100%;
+    }
+
+    h1 {
+        text-align: center;
+        color: #0984e3;
+        margin-bottom: 25px;
+    }
+
+    form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    label {
+        display: block;
+        font-weight: 500;
+        margin-bottom: 6px;
+        color: #2d3436;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="date"],
+    select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #dcdde1;
+        border-radius: 6px;
+        font-size: 14px;
+        box-sizing: border-box;
+        transition: 0.2s;
+    }
+
+    input:focus, select:focus {
+        border-color: #0984e3;
+        outline: none;
+    }
+
+    .form-group {
+        flex: 1 1 45%;
+        min-width: 250px;
+    }
+
+    .form-group-full {
+        flex: 1 1 100%;
+    }
+
+    fieldset {
+        border: 1px solid #dfe6e9;
+        border-radius: 8px;
+        padding: 15px;
+        flex: 1 1 100%;
+    }
+
+    legend {
+        font-weight: 600;
+        color: #0984e3;
+        padding: 0 8px;
+    }
+
+    .radio-group, .checkbox-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 8px;
+    }
+
+    .radio-group label, .checkbox-group label {
+        font-weight: 400;
+        color: #555;
+    }
+
+    input[type="submit"],
+    input[type="reset"] {
+        background-color: #0984e3;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    input[type="reset"] {
+        background-color: #636e72;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #74b9ff;
+    }
+
+    input[type="reset"]:hover {
+        background-color: #b2bec3;
+    }
+
+    .button-group {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<div class="booking-form">
+    <h1>Train Ticket Booking</h1>
+    <form action="fs" method="post">
+        <div class="form-group">
+            <label for="pname">Passenger Name:</label>
+            <input type="text" id="pname" name="pname" placeholder="Enter passenger name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" placeholder="Enter age" required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" placeholder="10-digit number" pattern="[0-9]{10}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="train">Train Name/No:</label>
+            <input type="text" id="train" name="train" placeholder="Train Name or Number" required>
+        </div>
+
+        <div class="form-group">
+            <label for="passengers">Number of Passengers:</label>
+            <input type="number" id="passengers" name="passengers" min="1" max="10" required>
+        </div>
+
+        <div class="form-group">
+            <label for="date">Travel Date:</label>
+            <input type="date" id="date" name="date" required>
+        </div>
+
+        <div class="form-group">
+            <label for="source">Source:</label>
+            <input type="text" id="source" name="source" placeholder="From Station" required>
+        </div>
+
+        <div class="form-group">
+            <label for="destination">Destination:</label>
+            <input type="text" id="destination" name="destination" placeholder="To Station" required>
+        </div>
+
+        <fieldset>
+            <legend>Gender</legend>
+            <div class="radio-group">
+                <label><input type="radio" name="gender" value="Male" required> Male</label>
+                <label><input type="radio" name="gender" value="Female"> Female</label>
+                <label><input type="radio" name="gender" value="Other"> Other</label>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Class Type</legend>
+            <select name="classType" required>
+                <option value="">-- Select Class --</option>
+                <option>1st AC</option>
+                <option>2nd AC</option>
+                <option>3rd AC</option>
+                <option>Sleeper</option>
+                <option>General</option>
+            </select>
+        </fieldset>
+
+        <fieldset>
+            <legend>Seat Type</legend>
+            <div class="radio-group">
+                <label><input type="radio" name="seatType" value="Upper" required> Upper</label>
+                <label><input type="radio" name="seatType" value="Middle"> Middle</label>
+                <label><input type="radio" name="seatType" value="Lower"> Lower</label>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Train Facilities</legend>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="facility" value="Blanket"> Blanket</label>
+                <label><input type="checkbox" name="facility" value="Food Veg"> Food (Veg)</label>
+                <label><input type="checkbox" name="facility" value="Food Non-Veg"> Food (Non-Veg)</label>
+                <label><input type="checkbox" name="facility" value="Snacks"> Snacks</label>
+            </div>
+        </fieldset>
+
+        <div class="button-group">
+            <input type="reset" value="Reset">
+            <input type="submit" value="Book Ticket">
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
